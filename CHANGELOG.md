@@ -1,3 +1,10 @@
+## v0.1.2 - 2026-03-07
+
+### Fixes
+- affinamento Release 0.1.1
+- initial commit! Release 0.1.0
+- Initial commit
+
 ## v0.1.1 - 2026-03-07
 
 ### Fixes

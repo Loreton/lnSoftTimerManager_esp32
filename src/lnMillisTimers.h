@@ -10,7 +10,7 @@
 
 typedef void (*lnTimerCallback)(uint8_t id);
 
-class lnTimerManager {
+class lnMillisTimers {
     private:
 
         struct TimerItem {
@@ -40,6 +40,7 @@ class lnTimerManager {
 
         bool isRunning(uint8_t id);
         bool hasExpired(uint8_t id);
+        bool isAutoReload(uint8_t id);
 
         const char* name(uint8_t id);
 

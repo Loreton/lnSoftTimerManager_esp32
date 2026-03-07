@@ -3,9 +3,9 @@
 // Date .........: 01-03-2026 16.27.28
 //
 
-#include "lnTimerManager.h"
+#include "lnMillisTimers.h"
 
-int lnTimerManager::findIndex(uint8_t id) {
+int lnMillisTimers::findIndex(uint8_t id) {
     for (uint8_t i = 0; i < count; i++) {
         if (timers[i].id == id)
             return i;
@@ -13,7 +13,7 @@ int lnTimerManager::findIndex(uint8_t id) {
     return -1;
 }
 
-bool lnTimerManager::add(uint8_t id, const char* name, uint32_t duration, lnTimerCallback cb, bool autoReload) {
+bool lnMillisTimers::add(uint8_t id, const char* name, uint32_t duration, lnTimerCallback cb, bool autoReload) {
 
     if (count >= MAX_SOFT_TIMERS) return false;
 
@@ -22,7 +22,7 @@ bool lnTimerManager::add(uint8_t id, const char* name, uint32_t duration, lnTime
     return true;
 }
 
-void lnTimerManager::start(uint8_t id, uint32_t duration) {
+void lnMillisTimers::start(uint8_t id, uint32_t duration) {
     int i = findIndex(id);
     if (i < 0) return;
 
@@ -33,36 +33,45 @@ void lnTimerManager::start(uint8_t id, uint32_t duration) {
     timers[i].expired   = false;
 }
 
-void lnTimerManager::restart(uint8_t id, uint32_t duration) {
+void lnMillisTimers::restart(uint8_t id, uint32_t duration) {
     start(id, duration);
 }
 
-void lnTimerManager::stop(uint8_t id) {
+void lnMillisTimers::stop(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return;
 
     timers[i].running = false;
 }
 
-bool lnTimerManager::isRunning(uint8_t id) {
+bool lnMillisTimers::isRunning(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return false;
     return timers[i].running;
 }
 
-bool lnTimerManager::hasExpired(uint8_t id) {
+bool lnMillisTimers::hasExpired(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return false;
     return timers[i].expired;
 }
 
-const char* lnTimerManager::name(uint8_t id) {
+const char* lnMillisTimers::name(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return "";
     return timers[i].name;
 }
 
-uint32_t lnTimerManager::getRemainingTime(uint8_t id) {
+
+bool lnMillisTimers::isAutoReload(uint8_t id) {
+    int i = findIndex(id);
+    if (i < 0) return false;
+    return timers[i].autoReload;
+}
+
+
+
+uint32_t lnMillisTimers::getRemainingTime(uint8_t id) {
 
     int i = findIndex(id);
     if (i < 0) return 0;
@@ -78,7 +87,7 @@ uint32_t lnTimerManager::getRemainingTime(uint8_t id) {
     return timers[i].duration - elapsed;
 }
 
-void lnTimerManager::dumpStatus(Stream& out) {
+void lnMillisTimers::dumpStatus(Stream& out) {
 
     out.println(F("=== SoftTimers ==="));
 
@@ -100,7 +109,7 @@ void lnTimerManager::dumpStatus(Stream& out) {
     }
 }
 
-void lnTimerManager::update() {
+void lnMillisTimers::update() {
 
     uint32_t now = millis();
 
