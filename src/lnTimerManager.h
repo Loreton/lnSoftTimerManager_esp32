@@ -8,9 +8,9 @@
 
 #define MAX_SOFT_TIMERS 10
 
-typedef void (*SoftTimerCallback)(uint8_t id);
+typedef void (*lnTimerCallback)(uint8_t id);
 
-class lnSoftTimerManager {
+class lnTimerManager {
     private:
 
         struct TimerItem {
@@ -21,7 +21,7 @@ class lnSoftTimerManager {
             bool        running;
             bool        expired;
             bool        autoReload;
-            SoftTimerCallback cb;
+            lnTimerCallback cb;
         };
 
         TimerItem timers[MAX_SOFT_TIMERS];
@@ -33,7 +33,7 @@ class lnSoftTimerManager {
 
     public:
 
-        bool add(uint8_t id, const char* name, uint32_t duration, SoftTimerCallback cb = nullptr, bool autoReload = false);
+        bool add(uint8_t id, const char* name, uint32_t duration, lnTimerCallback cb = nullptr, bool autoReload = false);
         void start(uint8_t id, uint32_t duration = 0);
         void restart(uint8_t id, uint32_t duration = 0);
         void stop(uint8_t id);

@@ -3,9 +3,9 @@
 // Date .........: 01-03-2026 16.27.28
 //
 
-#include "lnSoftTimerManager.h"
+#include "lnTimerManager.h"
 
-int lnSoftTimerManager::findIndex(uint8_t id) {
+int lnTimerManager::findIndex(uint8_t id) {
     for (uint8_t i = 0; i < count; i++) {
         if (timers[i].id == id)
             return i;
@@ -13,11 +13,7 @@ int lnSoftTimerManager::findIndex(uint8_t id) {
     return -1;
 }
 
-bool lnSoftTimerManager::add(uint8_t id,
-                             const char* name,
-                             uint32_t duration,
-                             SoftTimerCallback cb,
-                             bool autoReload) {
+bool lnTimerManager::add(uint8_t id, const char* name, uint32_t duration, lnTimerCallback cb, bool autoReload) {
 
     if (count >= MAX_SOFT_TIMERS) return false;
 
@@ -26,7 +22,7 @@ bool lnSoftTimerManager::add(uint8_t id,
     return true;
 }
 
-void lnSoftTimerManager::start(uint8_t id, uint32_t duration) {
+void lnTimerManager::start(uint8_t id, uint32_t duration) {
     int i = findIndex(id);
     if (i < 0) return;
 
@@ -37,36 +33,36 @@ void lnSoftTimerManager::start(uint8_t id, uint32_t duration) {
     timers[i].expired   = false;
 }
 
-void lnSoftTimerManager::restart(uint8_t id, uint32_t duration) {
+void lnTimerManager::restart(uint8_t id, uint32_t duration) {
     start(id, duration);
 }
 
-void lnSoftTimerManager::stop(uint8_t id) {
+void lnTimerManager::stop(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return;
 
     timers[i].running = false;
 }
 
-bool lnSoftTimerManager::isRunning(uint8_t id) {
+bool lnTimerManager::isRunning(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return false;
     return timers[i].running;
 }
 
-bool lnSoftTimerManager::hasExpired(uint8_t id) {
+bool lnTimerManager::hasExpired(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return false;
     return timers[i].expired;
 }
 
-const char* lnSoftTimerManager::name(uint8_t id) {
+const char* lnTimerManager::name(uint8_t id) {
     int i = findIndex(id);
     if (i < 0) return "";
     return timers[i].name;
 }
 
-uint32_t lnSoftTimerManager::getRemainingTime(uint8_t id) {
+uint32_t lnTimerManager::getRemainingTime(uint8_t id) {
 
     int i = findIndex(id);
     if (i < 0) return 0;
@@ -82,7 +78,7 @@ uint32_t lnSoftTimerManager::getRemainingTime(uint8_t id) {
     return timers[i].duration - elapsed;
 }
 
-void lnSoftTimerManager::dumpStatus(Stream& out) {
+void lnTimerManager::dumpStatus(Stream& out) {
 
     out.println(F("=== SoftTimers ==="));
 
@@ -104,7 +100,7 @@ void lnSoftTimerManager::dumpStatus(Stream& out) {
     }
 }
 
-void lnSoftTimerManager::update() {
+void lnTimerManager::update() {
 
     uint32_t now = millis();
 
